@@ -1,7 +1,7 @@
 // Loads projects live from the GitHub API, with a built-in fallback list
 // so the site still works if the API is rate-limited or offline.
 const GITHUB_USER = "gopichandreddy007";
-const EXCLUDE = new Set([GITHUB_USER]); // profile README repo
+const EXCLUDE = new Set([GITHUB_USER, `${GITHUB_USER}.github.io`]); // profile README + this site
 
 const FALLBACK = [
   { name: "color-match-game", language: "JavaScript", description: "Day 8: ChromaMix - mix RGB sliders to match the target color. Plain HTML, CSS and JavaScript", homepage: "https://gopichandreddy007.github.io/color-match-game/", topics: ["browser-game", "css", "html", "javascript"], created_at: "2026-12-01" },
