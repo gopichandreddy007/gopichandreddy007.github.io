@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects · Gopi Chand Reddy Marella</title>
+  <meta name="description" content="Open source projects by Gopi Chand Reddy Marella, pulled live from GitHub." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2336bcf7'/><text x='50' y='66' font-size='48' text-anchor='middle' font-family='monospace' font-weight='700' fill='%2304202d'>GC</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body data-page="projects">
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">// projects</div>
+        <h1>Things I've built</h1>
+        <p>Every project from my <strong>daily build challenge</strong>: one new app a day, from simple to advanced. All open source, most live. This list loads straight from my GitHub, so new projects show up here automatically.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1.5rem">
+      <div class="container">
+        <div class="toolbar">
+          <input class="search" id="search" type="search" placeholder="Search projects, e.g. react, chart, game…" aria-label="Search projects" />
+          <div id="filters" class="btn-row" role="group" aria-label="Filter by language"></div>
+        </div>
+        <p class="muted" id="count" aria-live="polite" style="font-size:.9rem"></p>
+        <div class="grid grid-3" id="grid">
+          <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+          <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+        </div>
+        <p class="empty" id="empty" hidden>No projects match that search.</p>
+        <p class="source-note" id="source-note"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/main.js"></script>
+  <script src="assets/projects.js"></script>
+  <script>
+    (async function () {
+      const { list, live } = await loadProjects();
+      const grid = document.getElementById("grid");
+      const search = document.getElementById("search");
+      const filters = document.getElementById("filters");
+      const count = document.getElementById("count");
+      const empty = document.getElementById("empty");
+
+      grid.innerHTML = list.map(projectCard).join("");
+      observeReveal(grid);
+
+      const langs = ["All", ...new Set(list.map((p) => p.language).filter(Boolean))];
+      let active = "All";
+      filters.innerHTML = langs
+        .map((l) => `<button class="filter-btn" type="button" aria-pressed="${l === active}" data-lang="${l}">${l}</button>`)
+        .join("");
+
+      function apply() {
+        const q = search.value.trim().toLowerCase();
+        let shown = 0;
+        grid.querySelectorAll(".project").forEach((card) => {
+          const ok = (active === "All" || card.dataset.lang === active) && (!q || card.dataset.search.includes(q));
+          card.hidden = !ok;
+          if (ok) { shown++; card.classList.add("in"); }
+        });
+        count.textContent = `${shown} of ${list.length} projects`;
+        empty.hidden = shown > 0;
+      }
+
+      filters.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        active = btn.dataset.lang;
+        filters.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        apply();
+      });
+      search.addEventListener("input", apply);
+      apply();
+
+      document.getElementById("source-note").innerHTML = live
+        ? `Loaded live from <a href="https://github.com/gopichandreddy007?tab=repositories" target="_blank" rel="noopener">github.com/gopichandreddy007</a>.`
+        : `Showing a saved list (GitHub's API wasn't reachable). See everything on <a href="https://github.com/gopichandreddy007?tab=repositories" target="_blank" rel="noopener">GitHub</a>.`;
+    })();
+  </script>
+</body>
+</html>

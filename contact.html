@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact · Gopi Chand Reddy Marella</title>
+  <meta name="description" content="Get in touch with Gopi Chand Reddy Marella, Full Stack Software Engineer." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2336bcf7'/><text x='50' y='66' font-size='48' text-anchor='middle' font-family='monospace' font-weight='700' fill='%2304202d'>GC</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body data-page="contact">
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">// contact</div>
+        <h1>Let's talk</h1>
+        <p>I'm open to Full Stack and Software Engineer roles. Whether it's a job, a project or just a question about something I built, I'd love to hear from you.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1.5rem">
+      <div class="container grid grid-2" style="gap:2rem;align-items:start">
+        <div class="contact-list">
+          <a class="contact-item reveal" href="mailto:gcreddy.marella@gmail.com">
+            <span class="contact-icon">✉</span>
+            <span><strong>Email</strong><small>gcreddy.marella@gmail.com</small></span>
+          </a>
+          <a class="contact-item reveal" href="https://www.linkedin.com/in/gopi-chand-reddy-marella-2193591aa" target="_blank" rel="noopener">
+            <span class="contact-icon">in</span>
+            <span><strong>LinkedIn</strong><small>Gopi Chand Reddy Marella</small></span>
+          </a>
+          <a class="contact-item reveal" href="https://github.com/gopichandreddy007" target="_blank" rel="noopener">
+            <span class="contact-icon">&lt;/&gt;</span>
+            <span><strong>GitHub</strong><small>@gopichandreddy007</small></span>
+          </a>
+          <div class="contact-item reveal">
+            <span class="contact-icon">📍</span>
+            <span><strong>Location</strong><small>Kansas, USA</small></span>
+          </div>
+        </div>
+
+        <form class="card form reveal" id="contact-form">
+          <h3 style="margin:0">Send a message</h3>
+          <p class="muted" style="margin:0;font-size:.9rem">This opens your email app with the message filled in.</p>
+          <label>Your name<input name="name" required autocomplete="name" /></label>
+          <label>Subject<input name="subject" required placeholder="e.g. Full Stack Engineer role at …" /></label>
+          <label>Message<textarea name="message" required></textarea></label>
+          <button class="btn btn-primary" type="submit">Open in email →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/main.js"></script>
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const body = `${f.get("message")}\n\n— ${f.get("name")}`;
+      window.location.href =
+        "mailto:gcreddy.marella@gmail.com?subject=" + encodeURIComponent(f.get("subject")) + "&body=" + encodeURIComponent(body);
+    });
+  </script>
+</body>
+</html>
