@@ -4,6 +4,7 @@ const GITHUB_USER = "gopichandreddy007";
 const EXCLUDE = new Set([GITHUB_USER, `${GITHUB_USER}.github.io`]); // profile README + this site
 
 const FALLBACK = [
+  { name: "orderflow-microservices", language: "Java", description: "OrderFlow - Event-driven order processing microservices with Java 17, Spring Boot 3, Apache Kafka, PostgreSQL, JWT security, Docker and GitHub Actions", homepage: "", topics: ["java", "spring-boot", "apache-kafka", "postgresql", "docker"], created_at: "2026-12-04" },
   { name: "color-match-game", language: "JavaScript", description: "Day 8: ChromaMix - mix RGB sliders to match the target color. Plain HTML, CSS and JavaScript", homepage: "https://gopichandreddy007.github.io/color-match-game/", topics: ["browser-game", "css", "html", "javascript"], created_at: "2026-12-01" },
   { name: "kanban-board", language: "TypeScript", description: "Day 7: Kanban board with drag and drop, multiple boards and undo/redo - React, TypeScript, Zustand, dnd-kit", homepage: "https://gopichandreddy007.github.io/kanban-board/", topics: ["react", "typescript", "zustand", "dnd-kit", "tailwindcss"], created_at: "2026-11-27" },
   { name: "quiz-app", language: "TypeScript", description: "Day 6: Trivia quiz with timer, 50:50 lifeline and high scores - React, TypeScript, TanStack Query, Testing Library", homepage: "https://gopichandreddy007.github.io/quiz-app/", topics: ["react", "typescript", "tanstack-query", "vitest", "tailwindcss"], created_at: "2026-11-20" },
@@ -19,6 +20,13 @@ const HIDDEN_TOPICS = new Set(["frontend"]);
 
 // Display names and icons for known projects; new repos fall back to their repo name.
 const META = {
+  "orderflow-microservices": {
+    title: "OrderFlow",
+    icon: "📦",
+    featured: true,
+    summary: "Two Spring Boot microservices that process orders through Apache Kafka, with idempotent consumers, dead-letter topics, row locking to prevent overselling, JWT security and an end-to-end Docker CI pipeline.",
+    topics: ["spring-boot", "apache-kafka", "postgresql", "spring-security", "docker"],
+  },
   "color-match-game": { title: "ChromaMix", icon: "🎨" },
   "kanban-board": { title: "Flowboard", icon: "📋" },
   "quiz-app": { title: "QuizMaster", icon: "🧠" },
@@ -47,6 +55,7 @@ function normalise(repo) {
   summary = summary.replace(/\.\s*Plain HTML.*$/, "").trim();
   if (summary && !/[.!?]$/.test(summary)) summary += ".";
   summary = summary.charAt(0).toUpperCase() + summary.slice(1);
+  if (meta.summary) summary = meta.summary;
 
   return {
     name: repo.name,
@@ -55,7 +64,8 @@ function normalise(repo) {
     summary,
     icon: meta.icon || "🛠️",
     language: repo.language || "",
-    topics: (repo.topics || []).filter(
+    featured: !!meta.featured,
+    topics: (meta.topics || repo.topics || []).filter(
       (t) => !HIDDEN_TOPICS.has(t) && t !== (repo.language || "").toLowerCase() && !repo.name.includes(t)
     ),
     live: repo.homepage || "",
@@ -65,7 +75,7 @@ function normalise(repo) {
 }
 
 async function loadProjects() {
-  const cacheKey = "gh-projects-v2";
+  const cacheKey = "gh-projects-v3";
   try {
     const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
     if (cached && Date.now() - cached.t < 10 * 60 * 1000) return { list: cached.list, live: true };
@@ -85,6 +95,7 @@ async function loadProjects() {
 }
 
 function sortProjects(a, b) {
+  if (a.featured !== b.featured) return a.featured ? -1 : 1; // featured work first
   if (a.day != null && b.day != null) return b.day - a.day;
   return new Date(b.created) - new Date(a.created);
 }
@@ -101,7 +112,7 @@ function projectCard(p) {
     <div class="project-thumb" style="background:linear-gradient(135deg, ${g1}, ${g2})">
       <span class="thumb-icon" aria-hidden="true">${p.icon}</span>
       <span class="thumb-title" aria-hidden="true">${escapeHtml(p.title)}</span>
-      ${p.day != null ? `<span class="day">DAY ${p.day}</span>` : ""}
+      ${p.featured ? `<span class="day">FEATURED</span>` : p.day != null ? `<span class="day">DAY ${p.day}</span>` : ""}
     </div>
     <div class="project-body">
       <h3>${escapeHtml(p.title)}</h3>
