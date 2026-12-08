@@ -4,7 +4,7 @@ const GITHUB_USER = "gopichandreddy007";
 const EXCLUDE = new Set([GITHUB_USER, `${GITHUB_USER}.github.io`]); // profile README + this site
 
 const FALLBACK = [
-  { name: "gmail-job-tracker", language: "JavaScript", description: "Local dashboard that reads Gmail (read-only) and uses AI (Gemini/Claude) to track job applications, interviews, follow-ups and analytics", homepage: "", topics: ["react", "nodejs", "gmail-api", "gemini", "sqlite"], created_at: "2026-12-08" },
+  { name: "gmail-job-tracker", language: "JavaScript", description: "Local dashboard that reads Gmail (read-only) and uses AI (Gemini/Claude) to track job applications, interviews, follow-ups and analytics", homepage: "https://gopichandreddy007.github.io/gmail-job-tracker/", topics: ["react", "nodejs", "gmail-api", "gemini", "sqlite"], created_at: "2026-12-08" },
   { name: "orderflow-microservices", language: "Java", description: "OrderFlow - Event-driven order processing microservices with Java 17, Spring Boot 3, Apache Kafka, PostgreSQL, JWT security, Docker and GitHub Actions", homepage: "", topics: ["java", "spring-boot", "apache-kafka", "postgresql", "docker"], created_at: "2026-12-04" },
   { name: "color-match-game", language: "JavaScript", description: "Day 8: ChromaMix - mix RGB sliders to match the target color. Plain HTML, CSS and JavaScript", homepage: "https://gopichandreddy007.github.io/color-match-game/", topics: ["browser-game", "css", "html", "javascript"], created_at: "2026-12-01" },
   { name: "kanban-board", language: "TypeScript", description: "Day 7: Kanban board with drag and drop, multiple boards and undo/redo - React, TypeScript, Zustand, dnd-kit", homepage: "https://gopichandreddy007.github.io/kanban-board/", topics: ["react", "typescript", "zustand", "dnd-kit", "tailwindcss"], created_at: "2026-11-27" },
@@ -83,7 +83,7 @@ function normalise(repo) {
 }
 
 async function loadProjects() {
-  const cacheKey = "gh-projects-v4";
+  const cacheKey = "gh-projects-v5";
   try {
     const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
     if (cached && Date.now() - cached.t < 10 * 60 * 1000) return { list: cached.list, live: true };
